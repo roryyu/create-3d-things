@@ -1,6 +1,6 @@
 <script setup lang="ts">
-// 根路径是应用的唯一入口，直接进入文字建模页。
-navigateTo('/cad')
+// 根路径是应用的唯一入口，直接进入 3D 设计工作室（sculta 建模链路）。
+navigateTo('/studio')
 </script>
 
 <template>

@@ -1,5 +1,6 @@
-// 文字建模应用只需要账号体系：用户与密码重置。
-// 模型本身不落库 —— CadModel JSON 由大模型实时生成，仅存在于前端会话内存中。
+// 账号体系 + 设计任务历史。
+// 旧 /cad 链路的 CadModel JSON 仍由大模型实时生成、不落库；
+// 新 /studio（sculta）与 /image 链路的任务落 DesignTask，产物文件在 data/artifacts/。
 
 generator client {
   provider = "prisma-client-js"
@@ -21,6 +22,7 @@ model User {
   updatedAt DateTime @updatedAt
 
   passwordResets PasswordReset[]
+  designTasks    DesignTask[]
 }
 
 model PasswordReset {
@@ -32,4 +34,25 @@ model PasswordReset {
   createdAt DateTime @default(now())
 
   user User @relation(fields: [email], references: [email])
+}
+
+// 设计任务：kind='model'（sculta 建模）| 'image'（千问出图）。
+// artifacts 存相对 data/ 的文件路径；stats 存 sculta 求值统计（仅 model）。
+model DesignTask {
+  id        String   @id @default(uuid())
+  userId    String
+  kind      String
+  mode      String
+  preset    String?
+  prompt    String
+  script    String?
+  status    String
+  error     String?
+  artifacts Json     @default("{}")
+  stats     Json?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId, kind, createdAt])
 }

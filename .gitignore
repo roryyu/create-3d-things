@@ -28,3 +28,9 @@ package-lock.json
 
 # Prisma generated client
 /app/generated/prisma
+
+# 任务产物文件（数据库只存相对路径）
+/data
+
+# 临时验证脚本
+.scratch
